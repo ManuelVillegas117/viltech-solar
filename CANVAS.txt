@@ -1,0 +1,15 @@
+Situación Problema: De estudiante de ingeniería a consultor en energía solar.
+
+Nombre completo: Manuel Villegas Ávalos.
+Matrícula: A01742669.
+Grupo: 2.
+Nombre comercial: VILTECH.
+
+URL de GitHub Pages:
+https://manuelvillegas117.github.io/viltech-atlas-electrico/
+
+URL del repositorio:
+https://github.com/ManuelVillegas117/viltech-atlas-electrico
+
+Declaración pendiente de revisión y aprobación personal después de verificar la publicación y el PDF:
+Confirmo que la aplicación está publicada en GitHub Pages, que la URL pública abre la versión entregada y que revisé el reporte técnico-comercial generado por el simulador.
