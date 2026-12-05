@@ -141,18 +141,21 @@ function renderSlide(){
    ()=>`<p>El escenario ${esc(r.scene)} arroja ${fmt(r.gen)} kWh de generación y ${fmt(r.day)} kWh de consumo al día. El autoconsumo anual estimado es de ${fmt(r.fYear.self)} kWh.</p><p>Las especificaciones pendientes, la acometida y la disponibilidad de área requieren validación.</p>`,
    ()=>'<p>Genera la propuesta A4 con el escenario, las validaciones, el presupuesto y las referencias del simulador.</p><button class="button primary" data-action="print">Generar propuesta técnico-comercial PDF</button>'
  ];
- document.querySelector('#slide').innerHTML=`<p class="eyebrow">TE1020 · PHOTON LABS</p><h2>${slideTitles[slideIndex]}</h2>${slides[slideIndex]()}`;
+ const slide=document.querySelector('#slide');
+ if(slide.contains(document.activeElement))slide.focus({preventScroll:true});
+ slide.innerHTML=`<p class="eyebrow">TE1020 · PHOTON LABS</p><h2>${slideTitles[slideIndex]}</h2>${slides[slideIndex]()}`;
+ slide.scrollTop=0;
  document.querySelector('#slide-status').textContent=`${slideIndex+1} / ${slides.length}`;
  presentation.querySelector('[data-action="prev"]').disabled=slideIndex===0;
  presentation.querySelector('[data-action="next"]').disabled=slideIndex===slides.length-1;
 }
 function startPresentation(){
- slideIndex=0;renderSlide();presentation.showModal();
- if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!motionState.performance)showIntro();
+ if(presentation.open)return;
+ slideIndex=0;
+ renderSlide();
+ presentation.showModal();
 }
 function closePresentation(){if(presentation.open)presentation.close();}
-presentation.addEventListener('close',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});});
 function moveSlide(change){
  slideIndex=Math.min(slideTitles.length-1,Math.max(0,slideIndex+change));
  renderSlide();beep();

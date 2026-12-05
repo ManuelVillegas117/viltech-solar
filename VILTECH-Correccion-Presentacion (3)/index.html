@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030504"><meta name="description" content="VILTECH Solar Engineering. Análisis, dimensionamiento y simulación fotovoltaica para el caso de estudio TE1020.">
+<title>VILTECH — Solar Engineering</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Ir al contenido</a>
+<header class="top">
+ <a href="#inicio" class="brand"><img src="assets/mark.svg" alt=""><span>VILTECH<small>SOLAR ENGINEERING</small></span></a>
+ <nav aria-label="Principal"><a href="#control">Centro de control</a><a href="#caso">Caso de estudio</a><a href="#catalogo">Catálogo</a><a href="atlas.html">Atlas eléctrico <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a></nav>
+ <button class="button compact top-presentation" data-action="presentation"><span aria-hidden="true">▷</span> Modo presentación</button>
+</header>
+<main id="main">
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+ <video id="hero-video" muted loop playsinline preload="none" poster="assets/hero.webp" aria-hidden="true" data-src="assets/hero.mp4"></video>
+ <div class="hero-shade"></div>
+ <div class="hero-inner">
+  <div class="hero-copy">
+   <p class="eyebrow"><span class="dot"></span> VILTECH SOLAR ENGINEERING</p>
+   <h1 id="hero-title">ENGINEERING<br>THE <em>FUTURE.</em></h1>
+   <p class="headline-sub">Transformamos la energía del sol en soluciones de ingeniería inteligente.</p>
+   <div class="hero-actions"><a class="button primary" href="#control">Iniciar centro de control <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a><a class="button" href="#tecnologia">Explorar tecnología <span aria-hidden="true">↓</span></a></div>
+   <a class="quiet proposal" href="#reporte">Generar propuesta energética <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+  </div>
+  <div class="scene-tag"><small>VILTECH ENERGY CORE</small><span>Visualización conceptual</span></div>
+  <div class="media-tools" aria-label="Controles audiovisuales">
+   <button data-action="video" aria-pressed="false">Pausar fondo</button><button data-action="intro">Ver intro</button><button data-action="sound" aria-pressed="false">Sonido</button><button data-action="performance" aria-pressed="false">Rendimiento</button>
+  </div>
+  <div class="hero-metrics" id="hero-metrics"></div>
+ </div>
+</section>
+<section id="tecnologia" class="tech wrap">
+ <div><p class="eyebrow">INGENIERÍA FOTOVOLTAICA</p><h2>VILTECH <em>ENERGY CORE</em></h2><p>Visualización conceptual. La intensidad responde a la generación del escenario seleccionado.</p><a class="quiet" href="#solar">Dimensionar el sistema <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a></div>
+ <div class="core-frame"><canvas id="core" width="680" height="350" aria-label="Visualización conceptual tridimensional del núcleo VILTECH"></canvas><span id="core-readout" class="core-readout"></span></div>
+</section>
+<section class="film-strip wrap" aria-labelledby="film-heading">
+<h2 id="film-heading">Tecnología en movimiento</h2>
+<div class="film-grid">
+<figure class="film" data-film="campo">
+<div class="film-media"><img src="assets/campo.webp" alt="" width="736" height="414" loading="lazy"><video controls muted playsinline preload="none" aria-label="Campo solar al amanecer" hidden></video><button class="film-play" data-action="film" aria-label="Reproducir Campo solar al amanecer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button></div>
+<figcaption>Campo solar al amanecer</figcaption></figure>
+<figure class="film" data-film="red">
+<div class="film-media"><img src="assets/red.webp" alt="" width="736" height="414" loading="lazy"><video controls muted playsinline preload="none" aria-label="Ciudad y red de transmisión" hidden></video><button class="film-play" data-action="film" aria-label="Reproducir Ciudad y red de transmisión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button></div>
+<figcaption>Ciudad y red de transmisión</figcaption></figure>
+<figure class="film" data-film="circuitos">
+<div class="film-media"><img src="assets/circuitos.webp" alt="" width="736" height="414" loading="lazy"><video controls muted playsinline preload="none" aria-label="Circuitos y flujo eléctrico" hidden></video><button class="film-play" data-action="film" aria-label="Reproducir Circuitos y flujo eléctrico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button></div>
+<figcaption>Circuitos y flujo eléctrico</figcaption></figure>
+<figure class="film" data-film="reserva">
+<div class="film-media"><img src="assets/reserva.webp" alt="" width="736" height="414" loading="lazy"><video controls muted playsinline preload="none" aria-label="Almacenamiento industrial" hidden></video><button class="film-play" data-action="film" aria-label="Reproducir Almacenamiento industrial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button></div>
+<figcaption>Almacenamiento industrial</figcaption></figure>
+</div>
+</section>
+<section class="workspace wrap" aria-label="Simulador">
+ <aside class="sidebar"><p class="eyebrow">ESPACIO DE TRABAJO</p><nav id="module-nav" aria-label="Módulos"></nav><details class="data-tools"><summary>Configuración y datos</summary><button data-action="save">Guardar configuración</button><button data-action="export">Exportar JSON</button><button data-action="import">Importar JSON</button><button data-action="reset">Restablecer caso</button><input id="import" type="file" accept=".json,application/json" hidden></details></aside>
+ <article id="module" tabindex="-1"></article>
+</section>
+</main>
+<footer class="wrap footer"><div class="brand"><img src="assets/mark.svg" alt=""><span>VILTECH<small>POWER IS ENGINEERED.</small></span></div><p>TE1020 · Tecnológico de Monterrey · Campus Sinaloa</p><a class="quiet" href="#inicio">Volver arriba ↑</a></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="intro" aria-label="Introducción VILTECH">
+ <canvas id="intro-core" width="900" height="600" aria-hidden="true"></canvas>
+ <div class="intro-energy" aria-hidden="true"></div>
+ <div class="intro-title"><img src="assets/mark.svg" alt=""><strong>VILTECH</strong><span>SOLAR ENGINEERING</span><p>THE FUTURE IS POWERED BY ENGINEERING.</p></div>
+ <button class="button" data-action="skip-intro">Omitir introducción <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></button>
+</dialog>
+<dialog id="presentation" aria-label="Modo presentación">
+ <header><a class="brand" href="#inicio" data-action="close-presentation"><img src="assets/mark.svg" alt=""><span>VILTECH<small>SOLAR ENGINEERING</small></span></a><button class="button compact" data-action="close-presentation">Cerrar presentación ×</button></header>
+ <article id="slide" aria-live="polite" tabindex="-1"></article>
+ <footer><button class="button" data-action="prev">← Anterior</button><span id="slide-status"></span><button class="button primary" data-action="next">Siguiente →</button></footer>
+</dialog>
+<div id="print-report"></div>
+</body></html>
