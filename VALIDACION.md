@@ -1,6 +1,6 @@
 # Validación de entrega · 4 de diciembre de 2026
 
-El alcance se contrastó con los cinco checklists transcritos en el prompt maestro y la extensión Doomsday. El PDF oficial de instrucciones, las fotos del aula y las fotos del catálogo no se adjuntaron en este hilo.
+El alcance se contrastó con los cinco checklists transcritos en el prompt maestro y la extensión Doomsday. La revisión posterior cotejó los dos documentos oficiales adjuntos. Las fotografías del aula y del catálogo siguen pendientes.
 
 | Checklist | Resultado | Evidencia y pendientes |
 |---|---|---|
@@ -16,13 +16,15 @@ El alcance se contrastó con los cinco checklists transcritos en el prompt maest
 - Chromium mediante Playwright a 1440 × 900 y viewport móvil de 390 × 844. Navegación de los 13 módulos del simulador más el Atlas. Alta, edición y baja de equipos, cambio de panel, inversor y batería, ajuste térmico y detección de incompatibilidades, cambio de tarifa, guardado, exportación e importación JSON, restablecimiento, PDF y presentación con flechas. Sin excepciones JavaScript durante el recorrido.
 - Se reprodujeron el fondo H.264 y los cuatro clips locales. Se comprobaron pausa, rendimiento, póster, omisión de la intro, repetición manual, persistencia durante la sesión y movimiento reducido. El fondo y las películas carecen de audio. El sonido opcional se genera con Web Audio.
 - WebKit Linux, mediante Playwright. Carga móvil, edición del inventario, reporte con valores actualizados y reproducción H.264 del fondo. El motor WebKit proporciona una prueba de compatibilidad complementaria. Safari de Apple no se ejecutó en el entorno.
-- PDF generado con Chromium desde la previsualización. Se verificó correspondencia con el escenario inicial, incluido consumo de 49.85 kWh/día, 11.68 kWp, 15.36 kWh nominales y referencia de inversión de $320,518.91 MXN.
+- PDF generado con Chromium desde la previsualización. Se verificó correspondencia con el escenario inicial, incluido consumo de 49.85 kWh/día, 11.68 kWp, 15.36 kWh nominales y referencia de inversión de $360,492.40 MXN.
 - El Atlas parte del `index.html` original. Tras aplicar la identidad de VILTECH Solar Engineering se verificaron los cinco módulos, la navegación desde y hacia la portada y la vista móvil. Los mapas, servicios y datos externos del Atlas dependen de los proveedores del archivo original.
 - Fuentes comerciales: las páginas de SYSCOM, fichas del catálogo, NASA POWER y el portal de documentos de Sol-Ark respondieron HTTP 200. Las fichas consultadas permiten verificar especificaciones seleccionadas. Los precios de referencia continúan sujetos a una cotización vigente, y hay discrepancias comerciales documentadas en los módulos 620 W y 15K2P.
 
 ## Información pendiente
 
-- Evidencia fotográfica y checklist oficial en PDF para cotejo completo.
+- Evidencia fotográfica del aula y confirmación de sus cargas si se desea sustituir los valores estimados.
 - Precio individual y precio vigente por pallet, inversores y baterías de SYSCOM. El comparador marca datos pendientes. El panel de 630 W carece de importe de referencia.
 - Revisión exacta del inversor suministrado. SYSCOM publica 34 A de Isc por MPPT para el 15K2P listado. Otras revisiones documentan 44 A.
 - Validación eléctrica, estructural y comercial en sitio y verificación pública después de desplegar la revisión.
+
+- Actualización comercial: precios públicos por pieza con IVA de TODOSEG, Telemática y Controles y TechStore México. Los enlaces y fechas aparecen en Cotización y en el PDF. Retorno simple del escenario base: 10.79 años. Flete y cotización comercial formal por confirmar.

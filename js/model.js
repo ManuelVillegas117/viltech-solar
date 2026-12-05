@@ -9,7 +9,7 @@ const limits = {
  om:[0,1e8],degrade:[0,100],structure:[0,1e8],protection:[0,1e8],labor:[0,1e8],shipping:[0,1e8],margin:[0,100],cont:[0,100],validity:[0,365,1]
 };
 export const specFields = {
- pvSpec:{w:['Potencia STC','W'],voc:['Voc','V'],vmp:['Vmp','V'],isc:['Isc','A'],imp:['Imp','A'],bv:['Coef. Voc','%/°C'],bm:['Coef. Vmp','%/°C'],length:['Largo','m'],width:['Ancho','m'],ev:['Eficiencia','%'],weight:['Masa','kg'],price:['Precio de pallet sin IVA','MXN'],individual:['Precio individual confirmado sin IVA','MXN'],pack:['Unidades por pallet','']},
+ pvSpec:{w:['Potencia STC','W'],voc:['Voc','V'],vmp:['Vmp','V'],isc:['Isc','A'],imp:['Imp','A'],bv:['Coef. Voc','%/°C'],bm:['Coef. Vmp','%/°C'],length:['Largo','m'],width:['Ancho','m'],ev:['Eficiencia','%'],weight:['Masa','kg'],price:['Precio de pallet sin IVA','MXN'],individual:['Precio individual de referencia sin IVA','MXN'],pack:['Unidades por pallet','']},
  invSpec:{ac:['Potencia AC','kW'],dc:['Entrada FV','kWp'],maxV:['Voltaje máximo','V'],minM:['MPPT mínimo','V'],maxM:['MPPT máximo','V'],start:['Voltaje de arranque','V'],maxI:['Corriente operativa por MPPT','A'],maxSC:['Isc límite por MPPT','A'],per:['Potencia límite por MPPT','kWp'],mppt:['MPPT independientes',''],inputs:['Entradas por MPPT',''],bMin:['Voltaje mínimo batería','V'],bMax:['Voltaje máximo batería','V'],bAmps:['Corriente límite batería','A'],eff:['Eficiencia máxima','%'],price:['Precio unitario con IVA','MXN']},
  batSpec:{v:['Voltaje nominal','V'],ah:['Capacidad','Ah'],current:['Corriente continua por unidad','A'],parallel:['Máximo en paralelo',''],price:['Precio unitario con IVA','MXN']}
 };
@@ -101,12 +101,12 @@ export function calculate(s) {
  const fYear=financial(s.daysY,s.genY), fMonth=financial(s.daysM,s.genM,0,s.om/12);
  const perPanel=p.pack?product(p.price,1/p.pack):null, billed=s.pallet&&p.pack?Math.ceil(e.count/p.pack):e.count;
  const costs=[
- [p.model,billed, s.pallet?(p.pack?p.price:null):(p.individual??perPanel),s.pallet?'Pallet completo':'Unidad o prorrateo'],
- [v.model,1,product(v.price,1/1.16),'Referencia o captura'],
- [b.model,s.bn,product(b.price,1/1.16),'Referencia o captura'],
+ [p.model,billed, s.pallet?(p.pack?p.price:null):(p.individual??perPanel),s.pallet?(s.pvSpec.price!=null?'Captura manual':'Pallet · referencia histórica'):s.pvSpec.individual!=null?'Captura manual':p.priceSource?'Precio público por pieza':'Unidad o prorrateo', !s.pallet&&s.pvSpec.individual==null?p.priceSource:null],
+ [v.model,1,product(v.price,1/1.16),s.invSpec.price!=null?'Captura manual':'Precio público por pieza',s.invSpec.price==null?v.priceSource:null],
+ [b.model,s.bn,product(b.price,1/1.16),s.batSpec.price!=null?'Captura manual':'Precio público por pieza',s.batSpec.price==null?b.priceSource:null],
  ['Estructuras',1,s.structure,'Estimación'],['Cableado y protecciones',1,s.protection,'Estimación'],
  ['Instalación',1,s.labor,'Estimación'],['Transporte',1,s.shipping,'Estimación']
- ].map(([name,q,unit,origin])=>({name,q,unit,origin,total:q?product(q,unit):0}));
+ ].map(([name,q,unit,origin,source])=>({name,q,unit,origin,source,total:q?product(q,unit):0}));
  const direct=sum(costs.map(c=>c.total??0)), conting=direct*s.cont/100, margin=(direct+conting)*s.margin/100;
  const subtotal=direct+conting+margin, tax=subtotal*.16, total=subtotal+tax, complete=costs.every(x=>x.total!=null);
  const payback=complete&&fYear.net>0?total/fYear.net:null;

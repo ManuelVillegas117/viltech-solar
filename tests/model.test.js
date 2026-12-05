@@ -19,8 +19,10 @@ test('No aprueba cadenas fuera de límites ni datos pendientes',()=>{
 });
 test('Presupuesto, autoconsumo, compensación y recuperación',()=>{
  const s=fresh(), r=calculate(s);
- const panel=80362.30/34*16*1.16;
- near(r.total,panel+148277.14+81373.41+15000+12000+20000);
+ const panel=3540.88*16;
+ near(r.total,360492.40);
+ assert.equal(r.costs[0].source.seller,'TODOSEG');
+ assert.equal(calculate({...s,invSpec:{price:100}}).costs[1].source,null);
  near(r.fYear.gross,r.fYear.self*3);
  near(r.fYear.exportIncome,0);
  assert.ok(r.fYear.self<=r.year&&r.fYear.self<=r.fYear.total);

@@ -6,9 +6,9 @@ Plataforma de simulación académica para Photon Labs y TE1020 – Análisis de 
 
 1. Descomprime el paquete, conservando las rutas y el archivo oculto `.nojekyll`.
 2. Para probar, arranca `python -m http.server 3000` en la raíz y abre `http://localhost:3000/`. Para validar los cálculos ejecuta `npm test` con Node.js.
-3. En el repositorio `ManuelVillegas117/viltech-atlas-electrico`, copia el contenido de la raíz del paquete a la raíz de la rama que publica GitHub Pages. Conserva las carpetas `assets`, `css` y `js`.
+3. En el repositorio `ManuelVillegas117/viltech-solar`, copia el contenido de la raíz del paquete a la raíz de la rama que publica GitHub Pages. Conserva las carpetas `assets`, `css` y `js`.
 4. En **Settings → Pages**, usa **Deploy from a branch**, selecciona la rama de publicación y **/ (root)**. Guarda y espera la ejecución de Pages.
-5. Abre [la URL de Pages](https://manuelvillegas117.github.io/viltech-atlas-electrico/) y comprueba que muestre Solar Engineering. El enlace **Atlas eléctrico** abre el documento original bajo `atlas.html`. Genera el PDF con el botón del módulo Reporte y elige **Guardar como PDF**, tamaño A4 y gráficos de fondo en el diálogo del navegador.
+5. Abre [la URL de Pages](https://manuelvillegas117.github.io/viltech-solar/) y comprueba que muestre Solar Engineering. El enlace **Atlas eléctrico** abre el documento original bajo `atlas.html`. Genera el PDF con el botón del módulo Reporte y elige **Guardar como PDF**, tamaño A4 y gráficos de fondo en el diálogo del navegador.
 
 El proyecto base correspondía al commit `1de6512c3d09865939e9ee7505281d626c981e97`. El Atlas está en `atlas.html` y usa la identidad visual de VILTECH Solar Engineering. Sus mapas y referencias externas conservan sus dependencias originales. La plataforma solar usa rutas relativas y recursos locales, sin claves, servidor de aplicación ni base de datos. Después de la primera visita se almacena en caché la interfaz solar para recarga sin conexión. Los vídeos y sitios externos se manejan por separado.
 
