@@ -1,4 +1,4 @@
-const cacheName='viltech-solar-v6';
+const cacheName='viltech-solar-v7';
 const files=['./','./index.html','./atlas.html','./css/style.css','./css/theme.css','./css/atlas.css','./js/app.js','./js/data.js','./js/model.js','./js/views.js','./js/visuals.js','./js/motion.js','./assets/mark.svg','./assets/hero.webp','./assets/campo.webp','./assets/red.webp','./assets/circuitos.webp','./assets/reserva.webp'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting()));

@@ -7,7 +7,11 @@ test('Inventario, fotovoltaico y banco del caso inicial',()=>{
  const r=calculate(fresh());
  [3.6,35,1.5,9.75].forEach((e,i)=>near(r.rows[i].e,e));
  for(const [a,b] of [[r.connected,6110],[r.day,49.85],[r.month,1096.70],[r.year,13160.40],[r.minimum,16],[r.e.power,11.68],[r.gen,51.392],[r.nominal,15.36],[r.usable,11.0592],[r.e.cold,419.9],[sum(r.hours.map(h=>h.load)),49.85],[sum(r.hours.map(h=>h.solar)),51.392]])near(a,b);
- assert.equal(r.e.status,'Pendiente de verificar');
+ assert.equal(r.e.status,'Compatible');
+ assert.ok(r.e.hotFloor>175&&r.e.coldCeiling<425);
+ assert.equal(r.batteryChecks.at(-2)[1],'Compatible');
+ assert.equal(r.batteryChecks.at(-1)[1],'Pendiente de verificar');
+ assert.equal(calculate({...fresh(),cold:-10}).e.status,'Pendiente de verificar');
 });
 test('No aprueba cadenas fuera de límites ni datos pendientes',()=>{
  const s=fresh();

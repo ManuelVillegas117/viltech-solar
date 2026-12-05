@@ -6,7 +6,7 @@ El alcance se contrastó con los cinco checklists transcritos en el prompt maest
 |---|---|---|
 | 01 · Identidad visual | Verificado | Marca original, logotipo vectorial, portada cinematográfica, paleta aplicada a la interfaz y el PDF. Se revisaron capturas de escritorio y móvil. |
 | 02 · Publicación y funcionamiento | Verificado localmente | La aplicación se ejecutó sin backend desde la raíz y una ruta de repositorio bajo un subdirectorio. Se comprobó recarga sin conexión del simulador en Chromium tras instalar su caché. La publicación de esta revisión en GitHub Pages está pendiente. |
-| 03 · Ingeniería | Verificado con datos pendientes | Inventario, análisis, FV, circuito, banco, catálogo, inversión y economía probados. Falta verificar Vmp térmico, potencia máxima por MPPT para el arreglo inicial, acometida, BMS en campo y cotizaciones vigentes. |
+| 03 · Ingeniería | Verificado con datos pendientes | Inventario, análisis, FV, circuito, banco, catálogo, inversión y economía probados. Se verificaron en gabinete las cotas térmicas del caso inicial, la potencia por MPPT y la compatibilidad documental CAN. Queda verificar el equipo exacto, la acometida y la comunicación BMS en sitio. |
 | 04 · Reporte técnico-comercial | Verificado en Chromium | Vista previa y botón de impresión probados. Se exportó un PDF A4 de seis páginas y se revisaron los resultados y el diseño, incluyendo portada, diagramas, anexos, paginación y referencias. |
 | 05 · Validación final | Verificado en el entorno | Pruebas de escritorio y móvil, Chromium y WebKit, comprobación de MP4 y fuentes comerciales accesibles. Falta la prueba en Safari de Apple y Edge instalados en sus plataformas de destino, y la prueba sobre Pages tras publicar. |
 
@@ -28,3 +28,5 @@ El alcance se contrastó con los cinco checklists transcritos en el prompt maest
 - Validación eléctrica, estructural y comercial en sitio y verificación pública después de desplegar la revisión.
 
 - Actualización comercial: precios públicos por pieza con IVA de TODOSEG, Telemática y Controles y TechStore México. Los enlaces y fechas aparecen en Cotización y en el PDF. Retorno simple del escenario base: 10.79 años. Flete y cotización comercial formal por confirmar.
+
+- Compatibilidad eléctrica del caso base: dos cadenas de ocho módulos, una por MPPT. Cada cadena aporta 5.84 kWp frente a 6.5 kW de referencia. A irradiancia STC, la cota inferior de Vmp a 70 °C es 264.10 V y la cota superior a 0 °C es 419.90 V, dentro de 175–425 V. La ficha del panel no publica el coeficiente de Vmp. El manual de integración de Sol-Ark documenta el perfil CAN para Pytes V5. El reporte mantiene pendiente la puesta en marcha.

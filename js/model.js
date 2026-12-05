@@ -43,6 +43,11 @@ export function electrical(s,p,v,strings=[s.mp1,s.mp2,s.mp3],ns=s.ns) {
  const cold=product(vol,p.bv==null?null:1+p.bv/100*(s.cold-25));
  const hot=product(vmp,p.bm==null?null:1+p.bm/100*(s.hot-25));
  const coldMpp=product(vmp,p.bm==null?null:1+p.bm/100*(s.cold-25));
+ // At the modeled irradiance, Imp cannot exceed Isc and Vmp cannot exceed Voc.
+ const hotIsc=product(p.isc,p.bi==null?null:1+p.bi/100*(s.hot-25));
+ const hotPower=product(ns,p.w,p.bp==null?null:1+p.bp/100*(s.hot-25));
+ const hotFloor=s.hot>=25&&hotPower>0&&hotIsc>0?hotPower/hotIsc:null;
+ const coldCeiling=s.cold<=25&&cold>0?cold:null;
  const count=sum(strings)*ns, power=count*p.w/1000, checks=[];
  const add=(label,a,b,pass)=>checks.push([label,a==null||b==null?'Pendiente de verificar':pass(a,b)?'Compatible':'Incompatible',a,b]);
  add('Temperatura mínima ≤ máxima',s.cold,s.hot,(a,b)=>a<=b);
@@ -52,8 +57,10 @@ export function electrical(s,p,v,strings=[s.mp1,s.mp2,s.mp3],ns=s.ns) {
  add('Voc STC ≥ voltaje de arranque',vol,v.start,(a,b)=>a>=b);
  add('Vmp STC ≥ mínimo MPPT',vmp,v.minM,(a,b)=>a>=b);
  add('Vmp STC ≤ máximo MPPT',vmp,v.maxM,(a,b)=>a<=b);
- add('Vmp en caliente ≥ mínimo MPPT',hot,v.minM,(a,b)=>a>=b);
- add('Vmp en frío ≤ máximo MPPT',coldMpp,v.maxM,(a,b)=>a<=b);
+ if(hot!=null)add('Vmp en caliente ≥ mínimo MPPT',hot,v.minM,(a,b)=>a>=b);
+ else add('Cota inferior de Vmp en caliente',hotFloor>=v.minM?hotFloor:null,v.minM,(a,b)=>a>=b);
+ if(coldMpp!=null)add('Vmp en frío ≤ máximo MPPT',coldMpp,v.maxM,(a,b)=>a<=b);
+ else add('Cota superior de Vmp en frío',coldCeiling<=v.maxM?coldCeiling:null,v.maxM,(a,b)=>a<=b);
  for(const [i,n] of strings.entries()) if(n) {
    const prefix=`MPPT ${i+1}`;
    add(prefix+' disponible',i+1,v.mppt,(a,b)=>a<=b);
@@ -63,7 +70,7 @@ export function electrical(s,p,v,strings=[s.mp1,s.mp2,s.mp3],ns=s.ns) {
    add(prefix+' potencia FV',ns*n*p.w/1000,v.per,(a,b)=>a<=b);
  }
  const status=checks.some(c=>c[1]==='Incompatible')?'Incompatible':checks.some(c=>c[1]==='Pendiente de verificar')?'Pendiente de verificar':'Compatible';
- return {vol,vmp,cold,hot,coldMpp,count,power,checks,status,strings,ns,ratio:v.ac?power/v.ac:null,imp:product(sum(strings),p.imp),isc:product(sum(strings),p.isc)};
+ return {vol,vmp,cold,hot,coldMpp,hotFloor,coldCeiling,count,power,checks,status,strings,ns,ratio:v.ac?power/v.ac:null,imp:product(sum(strings),p.imp),isc:product(sum(strings),p.isc)};
 }
 export function calculate(s) {
  const p={...lookup(panels,s.panel),...s.pvSpec}, v={...lookup(inverters,s.inv),...s.invSpec}, b={...lookup(batteries,s.bat),...s.batSpec};
@@ -82,7 +89,8 @@ export function calculate(s) {
  ['Corriente continua del banco',s.bn===0||amps==null||batLimit==null?'Pendiente de verificar':amps<=batLimit?'Compatible':'Incompatible'],
  ['Límite de batería del inversor',amps==null||v.bAmps==null?'Pendiente de verificar':amps<=v.bAmps?'Compatible':'Incompatible'],
  ['Autonomía objetivo',autonomy==null?'Pendiente de verificar':autonomy>=s.autonomy?'Compatible':'Advertencia'],
- ['Configuración y comunicación BMS','Pendiente de verificar']
+ ['Compatibilidad CAN documentada · Sol-Ark 15K + Pytes V5',v.model==='15K2P'&&b.model==='V5BATTERY'?'Compatible':'Pendiente de verificar'],
+ ['Puesta en marcha y comunicación BMS en sitio','Pendiente de verificar']
  ];
  const solarShape=Array.from({length:24},(_,h)=>h>=6&&h<18?Math.sin(Math.PI*(h-5.5)/12):0);
  const shapeTotal=sum(solarShape);
